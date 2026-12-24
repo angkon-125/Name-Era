@@ -1,0 +1,442 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "theme": "light",
+    "viewport": [
+      320,
+      568
+    ],
+    "scrollWidth": 324,
+    "horizontalOverflow": true,
+    "heroWidth": 320,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 47%, rgba(250, 248, 243, 0.35) 78%, rgba(250, 248, 243, 0.1) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2464
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "theme": "dark",
+    "viewport": [
+      320,
+      568
+    ],
+    "scrollWidth": 324,
+    "horizontalOverflow": true,
+    "heroWidth": 320,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(8, 28, 24, 0.96) 0%, rgba(8, 28, 24, 0.89) 47%, rgba(8, 28, 24, 0.62) 78%, rgba(8, 28, 24, 0.72) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2464
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "light",
+    "viewport": [
+      360,
+      800
+    ],
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "heroWidth": 360,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 47%, rgba(250, 248, 243, 0.35) 78%, rgba(250, 248, 243, 0.1) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2398
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "dark",
+    "viewport": [
+      360,
+      800
+    ],
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "heroWidth": 360,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(8, 28, 24, 0.96) 0%, rgba(8, 28, 24, 0.89) 47%, rgba(8, 28, 24, 0.62) 78%, rgba(8, 28, 24, 0.72) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2398
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "heroWidth": 390,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 47%, rgba(250, 248, 243, 0.35) 78%, rgba(250, 248, 243, 0.1) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2318
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "heroWidth": 390,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(8, 28, 24, 0.96) 0%, rgba(8, 28, 24, 0.89) 47%, rgba(8, 28, 24, 0.62) 78%, rgba(8, 28, 24, 0.72) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2318
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "theme": "light",
+    "viewport": [
+      430,
+      932
+    ],
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "heroWidth": 430,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 47%, rgba(250, 248, 243, 0.35) 78%, rgba(250, 248, 243, 0.1) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2318
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "theme": "dark",
+    "viewport": [
+      430,
+      932
+    ],
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "heroWidth": 430,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(rgba(8, 28, 24, 0.96) 0%, rgba(8, 28, 24, 0.89) 47%, rgba(8, 28, 24, 0.62) 78%, rgba(8, 28, 24, 0.72) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial-mobile.webp\")",
+    "bodyHeight": 2318
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "scrollWidth": 768,
+    "horizontalOverflow": false,
+    "heroWidth": 768,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1934
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "scrollWidth": 768,
+    "horizontalOverflow": false,
+    "heroWidth": 768,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1934
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "scrollWidth": 1024,
+    "horizontalOverflow": false,
+    "heroWidth": 1024,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1656
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "scrollWidth": 1024,
+    "horizontalOverflow": false,
+    "heroWidth": 1024,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1656
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "scrollWidth": 1366,
+    "horizontalOverflow": false,
+    "heroWidth": 1366,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "scrollWidth": 1366,
+    "horizontalOverflow": false,
+    "heroWidth": 1366,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollWidth": 1440,
+    "horizontalOverflow": false,
+    "heroWidth": 1440,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollWidth": 1440,
+    "horizontalOverflow": false,
+    "heroWidth": 1440,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scrollWidth": 1920,
+    "horizontalOverflow": false,
+    "heroWidth": 1920,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scrollWidth": 1920,
+    "horizontalOverflow": false,
+    "heroWidth": 1920,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "scrollWidth": 2560,
+    "horizontalOverflow": false,
+    "heroWidth": 2560,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "scrollWidth": 2560,
+    "horizontalOverflow": false,
+    "heroWidth": 2560,
+    "layerPointerEvents": "none",
+    "layerPosition": "absolute",
+    "layerInset": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "backgroundImage": "linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%), url(\"http://127.0.0.1:3000/images/backgrounds/name-era-celestial.webp\")",
+    "bodyHeight": 1596
+  }
+]

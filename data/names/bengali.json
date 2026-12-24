@@ -1,0 +1,55 @@
+[
+  {
+    "id": "alo-bn-001",
+    "slug": "alo",
+    "forms": { "bn": "আলো", "en": "Alo" },
+    "origin": ["Bengali", "Sanskrit"],
+    "meaning": { "bn": ["আলো"], "en": ["light", "illumination"] },
+    "aliases": { "bn": ["আলোক"], "en": ["Alok", "Aalō"] },
+    "kind": "single",
+    "tags": ["light", "আলো"],
+    "relatedIds": ["noor-ar-001"],
+    "pronunciation": { "ipa": "/a.lo/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Bengali noun আলো and its English glosses", "url": "https://bn.wiktionary.org/wiki/%E0%A6%86%E0%A6%B2%E0%A7%8B", "locator": "বাংলা অনুবাদ and detail sections", "bibliographyId": "wiktionary" },
+      { "claim": "Bengali আলো is inherited from Sanskrit आलोक through Prakrit", "url": "https://en.wiktionary.org/wiki/%E0%A6%86%E0%A6%B2%E0%A7%8B", "locator": "Bengali etymology and noun", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "maya-bn-001",
+    "slug": "maya-bengali",
+    "forms": { "bn": "মায়া", "en": "Maya" },
+    "origin": ["Bengali", "Sanskrit"],
+    "meaning": { "bn": ["মায়া", "মমতা বা আসক্তি"], "en": ["affection", "attachment", "love"] },
+    "aliases": { "bn": ["মায়া"], "en": ["Maya", "Maia"] },
+    "kind": "single",
+    "tags": ["affection", "মমতা", "illusion"],
+    "relatedIds": ["maya-sa-001"],
+    "pronunciation": { "ipa": "/mae̯a/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Bengali মায়া has affection, attachment, and love senses and is a given name", "url": "https://en.wiktionary.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE", "locator": "Bengali noun and proper noun", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "shirin-fa-001",
+    "slug": "shirin",
+    "forms": { "bn": "শিরিন", "en": "Shirin", "fa": "شیرین" },
+    "origin": ["Persian"],
+    "meaning": { "bn": ["মিষ্টি", "মনোরম"], "en": ["sweet", "pleasant"] },
+    "aliases": { "bn": ["শিরীন", "শীরীন"], "en": ["Shireen"], "fa": ["شیرین"] },
+    "kind": "single",
+    "tags": ["sweet", "মিষ্টি"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/ʃi.ɾin/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Bengali শিরিন is borrowed from Classical Persian شیرین and has sweet and pleasant senses", "url": "https://en.wiktionary.org/wiki/%E0%A6%B6%E0%A6%BF%E0%A6%B0%E0%A6%BF%E0%A6%A8", "locator": "Bengali adjective and proper noun", "bibliographyId": "wiktionary" },
+      { "claim": "Persian شیرین is documented as sweet", "url": "https://en.wiktionary.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86", "locator": "Persian entry title and etymology", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  }
+]

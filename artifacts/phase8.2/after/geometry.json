@@ -1,0 +1,82 @@
+{
+  "desktop-light": {
+    "heading": {
+      "x": 75,
+      "y": 205,
+      "width": 617.390625,
+      "height": 276
+    },
+    "searchPanel": {
+      "x": 765.390625,
+      "y": 334.796875,
+      "width": 492.59375,
+      "height": 66
+    },
+    "primaryCta": {
+      "x": 75,
+      "y": 593,
+      "width": 226.265625,
+      "height": 51.59375
+    }
+  },
+  "desktop-dark": {
+    "heading": {
+      "x": 75,
+      "y": 205,
+      "width": 617.390625,
+      "height": 276
+    },
+    "searchPanel": {
+      "x": 765.390625,
+      "y": 334.796875,
+      "width": 492.59375,
+      "height": 66
+    },
+    "primaryCta": {
+      "x": 75,
+      "y": 593,
+      "width": 226.265625,
+      "height": 51.59375
+    }
+  },
+  "mobile-light": {
+    "heading": {
+      "x": 20,
+      "y": 173,
+      "width": 382.921875,
+      "height": 189.90625
+    },
+    "searchPanel": {
+      "x": 41,
+      "y": 663.5,
+      "width": 340.921875,
+      "height": 66
+    },
+    "primaryCta": {
+      "x": 20,
+      "y": 502.90625,
+      "width": 226.265625,
+      "height": 51.59375
+    }
+  },
+  "mobile-dark": {
+    "heading": {
+      "x": 20,
+      "y": 173,
+      "width": 382.921875,
+      "height": 189.90625
+    },
+    "searchPanel": {
+      "x": 41,
+      "y": 663.5,
+      "width": 340.921875,
+      "height": 66
+    },
+    "primaryCta": {
+      "x": 20,
+      "y": 502.90625,
+      "width": 226.265625,
+      "height": 51.59375
+    }
+  }
+}

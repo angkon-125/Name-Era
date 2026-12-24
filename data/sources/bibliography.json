@@ -1,0 +1,18 @@
+[
+  {
+    "id": "wiktionary",
+    "title": "Wiktionary, the free dictionary",
+    "url": "https://www.wiktionary.org/",
+    "publisher": "Wikimedia Foundation / Wiktionary contributors",
+    "license": "CC BY-SA 4.0 and GFDL; verify the page history and attribution before publication",
+    "reuse": "Record-level links identify the page used for each claim. Name Era does not copy article text."
+  },
+  {
+    "id": "wiktionary-copyrights",
+    "title": "Wiktionary copyrights",
+    "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+    "publisher": "Wiktionary contributors",
+    "license": "Project licensing and attribution guidance",
+    "reuse": "Recheck licensing and attribution at editorial review time."
+  }
+]

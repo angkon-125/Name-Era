@@ -1,0 +1,98 @@
+{
+  "phase": "8",
+  "date": "2026-12-23",
+  "authorizedRoot": "E:\\hobby project\\Name-Era",
+  "externalPackage": {
+    "root": "E:\\hobby project\\Name-Era-Phase8",
+    "available": false,
+    "reviewSpecFiles": [
+      "Phase8-review.md",
+      "Codex-Phase8.md"
+    ],
+    "batch": "batch\\Name-Era-v2-drafts.json",
+    "filesRead": [],
+    "holdImported": false,
+    "missingIntegrationChecks": [
+      "Phase8-review.md instructions",
+      "Codex-Phase8.md instructions",
+      "independent external batch validation",
+      "combined 56-record validation"
+    ]
+  },
+  "corpus": {
+    "existingRecords": 16,
+    "existingFiles": 4,
+    "existingSchemaVersions": {
+      "1": 16
+    },
+    "existingReviewStates": {
+      "draft": 0,
+      "source-checked": 16,
+      "human-reviewed": 0
+    },
+    "expectedCombinedRecords": 56,
+    "combinedValidationPerformed": false
+  },
+  "dictionaryIntegrity": {
+    "preserved": true,
+    "sha256": {
+      "data/names/arabic.json": "16832FE75CBAC225CF8F82A648971FEC0DA9BFEAFC01EE1B09198F2A6CF85897",
+      "data/names/bengali.json": "DD85A2EFACC9D28EF08E2E99BC1BA8298A4BFC4586C68B455FD9E3DAE97CEFE3",
+      "data/names/persian.json": "2A7445F0B912B84045AE3B23C330CF0740B687854DF2FBBE951CD23AA6819D39",
+      "data/names/sanskrit.json": "1593BE883DDCA12E527E51A8F9686945778601D1E49431DC5268B58733C48F3B"
+    },
+    "contentMutated": false,
+    "recordsPublished": false
+  },
+  "publicationIsolation": {
+    "productionEntries": 0,
+    "productionPreview": false,
+    "publicationBlocked": true,
+    "previewEntries": 16,
+    "previewMode": true
+  },
+  "engineering": {
+    "searchLookupCache": true,
+    "fuseCache": true,
+    "arabicExtendedMarksCovered": "08D3-08FF",
+    "bilingualContextLabels": true,
+    "backendOrAiAdded": false
+  },
+  "validation": {
+    "dataValidation": "passed",
+    "dictionaryValidationExisting16": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "unitTests": {
+      "files": 6,
+      "tests": 23,
+      "status": "passed"
+    },
+    "e2eTests": {
+      "tests": 8,
+      "status": "passed",
+      "port": 3001
+    },
+    "productionBuild": "passed",
+    "productionHttpSmoke": {
+      "port": 3002,
+      "routes": {
+        "/": 200,
+        "/search-index.json": 200,
+        "/search-index.preview.json": 404,
+        "/name/noor": 404
+      },
+      "productionEntries": 0,
+      "publicationBlocked": true
+    },
+    "benchmark": "passed-generated-only",
+    "localRoutes": {
+      "/": 200,
+      "/search-index.json": 200,
+      "/search-index.preview.json": 200,
+      "/name/noor": 200
+    }
+  },
+  "externalDeployment": false,
+  "localUrl": "http://127.0.0.1:3000"
+}

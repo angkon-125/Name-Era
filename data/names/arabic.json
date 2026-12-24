@@ -1,0 +1,180 @@
+[
+  {
+    "id": "noor-ar-001",
+    "slug": "noor",
+    "forms": { "bn": "নূর", "en": "Noor", "ar": "نُور" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["আলো", "আলোকরশ্মি"], "en": ["light", "ray of light"] },
+    "aliases": { "bn": ["নুর"], "en": ["Nur", "Nour"], "ar": ["نور", "نُور"] },
+    "kind": "single",
+    "tags": ["light", "আলো", "نور"],
+    "relatedIds": ["alo-bn-001"],
+    "pronunciation": { "ipa": "/nuːr/", "note": "Arabic form shown with short-vowel marks when documented." },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Arabic noun and meaning", "url": "https://en.wiktionary.org/wiki/%D9%86%D9%88%D8%B1", "locator": "Arabic noun نُور", "bibliographyId": "wiktionary" },
+      { "claim": "Noor as a given name", "url": "https://en.wiktionary.org/wiki/Noor", "locator": "English proper noun: given name from Arabic", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "rahman-ar-001",
+    "slug": "rahman",
+    "forms": { "bn": "রহমান", "en": "Rahman", "ar": "رَحْمَٰن" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["পরম দয়ালু", "দয়াময়"], "en": ["merciful", "compassionate"] },
+    "aliases": { "bn": ["রহমান"], "en": ["Rahmaan"], "ar": ["رحمن", "الرَّحْمَٰن"] },
+    "kind": "single",
+    "tags": ["mercy", "দয়া"],
+    "relatedIds": ["abdul-rahman-ar-001"],
+    "pronunciation": { "ipa": "/raħ.maːn/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Arabic adjective meaning merciful or compassionate in a restricted theological description", "url": "https://en.wiktionary.org/wiki/%D8%B1%D8%AD%D9%85%D9%86", "locator": "Arabic adjective رَحْمَٰن", "bibliographyId": "wiktionary" },
+      { "claim": "Definite form and Qur'anic title entry", "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86", "locator": "Arabic proper noun اَلرَّحْمٰن", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "amina-ar-001",
+    "slug": "amina",
+    "forms": { "bn": "আমিনা", "en": "Amina", "ar": "أَمِينَة" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["বিশ্বস্ত", "নির্ভরযোগ্য"], "en": ["faithful", "trustworthy"] },
+    "aliases": { "bn": ["আমীনাহ"], "en": ["Ameena", "Aminah", "Amīna"], "ar": ["آمِنَة"] },
+    "kind": "single",
+    "tags": ["trust", "বিশ্বাস"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/ʔa.miː.na/" },
+    "usage": ["given-name"],
+    "sources": [
+      { "claim": "Amina as a given name and the faithful or trustworthy gloss", "url": "https://en.wiktionary.org/wiki/Amina", "locator": "English proper noun Amina", "bibliographyId": "wiktionary" },
+      { "claim": "Arabic form آمنة as a given name", "url": "https://en.wiktionary.org/wiki/%D8%A2%D9%85%D9%86%D8%A9", "locator": "Arabic proper noun آمنة", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "karim-ar-001",
+    "slug": "karim",
+    "forms": { "bn": "করিম", "en": "Karim", "ar": "كَرِيم" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["উদার", "মহৎ"], "en": ["generous", "noble"] },
+    "aliases": { "bn": ["কারিম"], "en": ["Kareem", "Kerim"], "ar": ["كريم"] },
+    "kind": "single",
+    "tags": ["generosity", "উদারতা", "nobility"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/ka.riːm/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Arabic adjective كريم and its glosses", "url": "https://en.wiktionary.org/wiki/%D9%83%D8%B1%D9%8A%D9%85", "locator": "Arabic adjective كَرِيم", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "saeed-ar-001",
+    "slug": "saeed",
+    "forms": { "bn": "সাঈদ", "en": "Saeed", "ar": "سَعِيد" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["সুখী"], "en": ["happy"] },
+    "aliases": { "bn": ["সাইদ", "সাঈদ"], "en": ["Said", "Sa'id", "Sayid", "Sayeed"], "ar": ["سعيد"] },
+    "kind": "single",
+    "tags": ["happiness", "সুখ"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/sa.ʕiːd/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Arabic adjective سعيد and happy gloss", "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%B9%D9%8A%D8%AF", "locator": "Arabic adjective سعيد", "bibliographyId": "wiktionary" },
+      { "claim": "Arabic given-name spelling and transliteration variants", "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%B9%DB%8C%D8%AF", "locator": "Ottoman Turkish proper noun entry", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "hadi-ar-001",
+    "slug": "hadi",
+    "forms": { "bn": "হাদি", "en": "Hadi", "ar": "هَادِي" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["পথপ্রদর্শক"], "en": ["guide"] },
+    "aliases": { "bn": ["হাদী"], "en": ["Hady"], "ar": ["هادي", "هَادِي"] },
+    "kind": "single",
+    "tags": ["guidance", "পথপ্রদর্শন"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/haː.diː/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Arabic proper noun and guide noun", "url": "https://en.wiktionary.org/wiki/%D9%87%D8%A7%D8%AF%D9%8A", "locator": "Arabic هَادِي entries", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "iman-ar-001",
+    "slug": "iman",
+    "forms": { "bn": "ঈমান", "en": "Iman", "ar": "إِيمَان" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["বিশ্বাস", "ঈমান"], "en": ["belief", "faith"] },
+    "aliases": { "bn": ["ইমান"], "en": ["Eman", "Imaan"], "ar": ["ایمان"] },
+    "kind": "single",
+    "tags": ["faith", "বিশ্বাস"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/ʔiː.maːn/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Arabic noun إيمان and belief or faith gloss", "url": "https://en.wiktionary.org/wiki/%D8%A5%D9%8A%D9%85%D8%A7%D9%86", "locator": "Arabic noun إِيمَان", "bibliographyId": "wiktionary" },
+      { "claim": "Arabic loanword used in English as iman", "url": "https://en.wiktionary.org/wiki/iman", "locator": "English noun iman", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "abdul-ar-001",
+    "slug": "abdul",
+    "forms": { "bn": "আব্দুল", "en": "Abdul", "ar": "عَبْد" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["এর বান্দা / সেবক"], "en": ["servant of"] },
+    "aliases": { "bn": ["আবদুল", "আব্দ"], "en": ["Abd", "Abdel"], "ar": ["عبد"] },
+    "kind": "single",
+    "tags": ["compound-component", "servant"],
+    "relatedIds": ["abdul-rahman-ar-001"],
+    "pronunciation": { "ipa": "/ˈab.dul/", "note": "This component is normally used with a following documented name." },
+    "usage": ["given-name", "compound-component"],
+    "sources": [
+      { "claim": "Abdul is from Arabic عَبْد plus the definite article and is used in given names", "url": "https://en.wiktionary.org/wiki/Abdul", "locator": "English proper noun Abdul", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "abdul-rahman-ar-001",
+    "slug": "abdul-rahman",
+    "forms": { "bn": "আব্দুর রহমান", "en": "Abdul Rahman", "ar": "عَبْدُ الرَّحْمَٰن" },
+    "origin": ["Arabic"],
+    "meaning": { "bn": ["সম্মিলিত নামের নির্ভরযোগ্য গ্লস আলাদাভাবে দাবি করা হয়নি"], "en": ["No sourced combined gloss is claimed"] },
+    "aliases": { "bn": ["আব্দুর রহমান", "আবদুর রহমান"], "en": ["Abdur Rahman", "Abdulrahman"], "ar": ["عبد الرحمن", "عبدالرحمن"] },
+    "kind": "compound",
+    "tags": ["compound", "documented-components"],
+    "relatedIds": ["abdul-ar-001", "rahman-ar-001"],
+    "components": ["abdul-ar-001", "rahman-ar-001"],
+    "combinedMeaningSupported": false,
+    "usage": ["compound-name"],
+    "sources": [
+      { "claim": "The component Abdul is a documented Arabic given-name component", "url": "https://en.wiktionary.org/wiki/Abdul", "locator": "English proper noun Abdul", "bibliographyId": "wiktionary" },
+      { "claim": "Rahman is documented as an Arabic lexical form and name element", "url": "https://en.wiktionary.org/wiki/%D8%B1%D8%AD%D9%85%D9%86", "locator": "Arabic adjective رَحْمَٰن", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "maryam-ar-001",
+    "slug": "maryam",
+    "forms": { "bn": "মরিয়ম", "en": "Maryam", "ar": "مَرْيَم" },
+    "origin": ["Arabic", "Persian"],
+    "meaning": { "bn": ["মরিয়ম—আরবি উৎসের ব্যক্তিনাম"], "en": ["Maryam — a given name from Arabic"] },
+    "aliases": { "bn": ["মরিয়ম"], "en": ["Mariam", "Meryem"], "ar": ["مریم"] },
+    "kind": "single",
+    "tags": ["given-name", "personal-name"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/ˈmar.jam/" },
+    "usage": ["given-name"],
+    "sources": [
+      { "claim": "Maryam is a given name from Arabic", "url": "https://en.wiktionary.org/wiki/Maryam", "locator": "English proper noun Maryam", "bibliographyId": "wiktionary" },
+      { "claim": "Persian form is borrowed from Arabic", "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B1%DB%8C%D9%85", "locator": "Persian proper noun مریم", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  }
+]

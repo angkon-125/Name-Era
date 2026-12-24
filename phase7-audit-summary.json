@@ -1,0 +1,80 @@
+{
+  "phase": 7,
+  "title": "Global multilingual architecture upgrade",
+  "projectRoot": "E:\\hobby project\\Name-Era",
+  "verifiedGitRoot": "E:\\hobby project\\Name-Era",
+  "readOnlyDictionaryAudit": true,
+  "externalPilotDirectoryAvailable": false,
+  "dictionary": {
+    "recordCount": 16,
+    "files": {
+      "data/names/arabic.json": 10,
+      "data/names/bengali.json": 3,
+      "data/names/persian.json": 1,
+      "data/names/sanskrit.json": 2
+    },
+    "reviewCounts": { "draft": 0, "source-checked": 16, "human-reviewed": 0 },
+    "schemaVersions": { "1": 16 },
+    "aliasCollisionKeys": ["maya", "মায়া"],
+    "relatedCycleWarnings": 4,
+    "checksumsUnchanged": true,
+    "sha256": {
+      "arabic.json": "16832FE75CBAC225CF8F82A648971FEC0DA9BFEAFC01EE1B09198F2A6CF85897",
+      "bengali.json": "DD85A2EFACC9D28EF08E2E99BC1BA8298A4BFC4586C68B455FD9E3DAE97CEFE3",
+      "persian.json": "2A7445F0B912B84045AE3B23C330CF0740B687854DF2FBBE951CD23AA6819D39",
+      "sanskrit.json": "1593BE883DDCA12E527E51A8F9686945778601D1E49431DC5268B58733C48F3B"
+    }
+  },
+  "implementation": {
+    "legacyAdapter": true,
+    "versionedSchema": 2,
+    "readOnlyImportEngine": true,
+    "bcp47LanguageValidation": true,
+    "iso15924ScriptValidation": true,
+    "reviewedTransliterationOnly": true,
+    "defaultTransliterationMappings": 0,
+    "rtlLtrIsolation": true,
+    "aiFree": true,
+    "backendFree": true
+  },
+  "validation": {
+    "npmRunValidateData": "passed",
+    "dictionaryValidateInput": "data/names",
+    "dictionaryValidate": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "unitTests": { "files": 6, "tests": 22, "status": "passed" },
+    "browserTests": { "tests": 8, "projects": ["chromium", "mobile"], "status": "passed", "port": 3001 },
+    "productionBuild": { "status": "passed", "nextVersion": "15.5.31", "staticRoutes": 13 },
+    "localHttp": { "url": "http://127.0.0.1:3000", "home": 200, "previewEntries": 16, "reviewedEntries": 0, "nameNoor": 200 }
+  },
+  "recovery": {
+    "initialE2EPortCollision": true,
+    "isolatedE2EPort": 3001,
+    "sharedNextCacheRecovered": true,
+    "finalHttpStatus": { "home": 200, "nameNoor": 200 }
+  },
+  "benchmark": {
+    "command": "npm run benchmark",
+    "syntheticOnly": true,
+    "fuzzyGuardMaxRecords": 10000,
+    "rows": [
+      { "records": 100, "indexGenerationMs": 0.377, "gzipBytes": 6250, "exactMs": 2.575, "reverseMeaningMs": 1.509, "fuzzyMs": 34.972 },
+      { "records": 1000, "indexGenerationMs": 1.135, "gzipBytes": 59105, "exactMs": 16.129, "reverseMeaningMs": 14.445, "fuzzyMs": 75.569 },
+      { "records": 5000, "indexGenerationMs": 4.5, "gzipBytes": 293848, "exactMs": 64.676, "reverseMeaningMs": 60.295, "fuzzyMs": 316.565 },
+      { "records": 10000, "indexGenerationMs": 11.534, "gzipBytes": 587197, "exactMs": 114.833, "reverseMeaningMs": 115.749, "fuzzyMs": 607.417 },
+      { "records": 25000, "indexGenerationMs": 50.362, "gzipBytes": 1467422, "exactMs": 274.842, "reverseMeaningMs": 272.238, "fuzzyMs": null },
+      { "records": 50000, "indexGenerationMs": 56.457, "gzipBytes": 2934407, "exactMs": 587.365, "reverseMeaningMs": 546.813, "fuzzyMs": null },
+      { "records": 100000, "indexGenerationMs": 152.504, "gzipBytes": 5868370, "exactMs": 1110.962, "reverseMeaningMs": 1093.739, "fuzzyMs": null }
+    ]
+  },
+  "limitations": [
+    "No real owner v2 batch was available.",
+    "Legacy records retain undetermined language context.",
+    "No real transliteration mappings were added.",
+    "Project loader remains statically wired to four current data files; external import is validation-only.",
+    "Exact/reverse search remain linear and fuzzy was guarded above 10000 synthetic records.",
+    "Four existing related-record cycles remain reported for owner review.",
+    "Production publication remains blocked until genuine human review metadata exists."
+  ]
+}

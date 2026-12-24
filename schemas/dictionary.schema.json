@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://name-era.local/schema/dictionary-record.json",
+  "title": "Name Era universal dictionary record",
+  "description": "Version 2 owner-supplied record schema with a backward-compatible version 1 legacy branch.",
+  "oneOf": [
+    { "$ref": "#/$defs/version2Record" },
+    { "$ref": "#/$defs/legacyRecord" }
+  ],
+  "$defs": {
+    "reviewStatus": { "type": "string", "enum": ["draft", "source-checked", "human-reviewed"] },
+    "source": {
+      "type": "object",
+      "required": ["claim", "url", "locator", "bibliographyId"],
+      "properties": {
+        "claim": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "locator": { "type": "string", "minLength": 1 },
+        "bibliographyId": { "type": "string", "minLength": 1 },
+        "sourceId": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "review": {
+      "type": "object",
+      "required": ["reviewedBy", "reviewedOn", "sourceLocator", "supportedClaims"],
+      "properties": {
+        "reviewedBy": { "type": "string", "minLength": 1 },
+        "reviewedOn": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "sourceLocator": { "type": "string", "minLength": 1 },
+        "supportedClaims": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      },
+      "additionalProperties": true
+    },
+    "legacyForms": {
+      "type": "object",
+      "required": ["bn", "en"],
+      "properties": {
+        "bn": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 },
+        "ar": { "type": "string", "minLength": 1 },
+        "fa": { "type": "string", "minLength": 1 },
+        "original": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "legacyRecord": {
+      "type": "object",
+      "required": ["id", "slug", "forms", "origin", "meaning", "kind", "sources", "reviewStatus"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "forms": { "$ref": "#/$defs/legacyForms" },
+        "origin": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "meaning": {
+          "type": "object",
+          "required": ["bn", "en"],
+          "properties": {
+            "bn": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+            "en": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+          },
+          "additionalProperties": true
+        },
+        "aliases": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string", "minLength": 1 } } },
+        "kind": { "type": "string", "enum": ["single", "compound"] },
+        "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "relatedIds": { "type": "array", "items": { "type": "string" } },
+        "components": { "type": "array", "items": { "type": "string" } },
+        "combinedMeaningSupported": { "type": "boolean" },
+        "pronunciation": { "type": "object" },
+        "usage": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" }, "minItems": 1 },
+        "reviewStatus": { "$ref": "#/$defs/reviewStatus" },
+        "review": { "$ref": "#/$defs/review" }
+      },
+      "not": { "required": ["schemaVersion"] },
+      "additionalProperties": true
+    },
+    "pairedMeaning": {
+      "type": "object",
+      "required": ["bn", "en"],
+      "properties": {
+        "bn": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 },
+        "sourceIds": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      },
+      "additionalProperties": true
+    },
+    "version2Record": {
+      "type": "object",
+      "required": ["schemaVersion", "id", "slug", "batchId", "nativeSpelling", "bengaliSpelling", "latinSpelling", "language", "script", "origin", "meanings", "sources", "reviewStatus"],
+      "properties": {
+        "schemaVersion": { "const": 2 },
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "batchId": { "type": "string", "minLength": 1 },
+        "nativeSpelling": { "type": "string", "minLength": 1 },
+        "bengaliSpelling": { "type": "string", "minLength": 1 },
+        "latinSpelling": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 2 },
+        "script": { "type": "string", "pattern": "^[A-Z][a-z]{3}$" },
+        "origin": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "meanings": { "type": "array", "items": { "$ref": "#/$defs/pairedMeaning" }, "minItems": 1 },
+        "alternativeSpellings": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "pronunciation": { "type": "object" },
+        "pronunciationBn": { "type": "string", "minLength": 1 },
+        "genderUsage": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "culturalInformation": {},
+        "religiousInformation": {},
+        "relatedIds": { "type": "array", "items": { "type": "string" } },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" }, "minItems": 1 },
+        "reviewStatus": { "$ref": "#/$defs/reviewStatus" },
+        "review": { "$ref": "#/$defs/review" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

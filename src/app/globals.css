@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #faf8f3;
+  --emerald: #0b3d35;
+  --charcoal: #202824;
+  --sage: #dce9e2;
+  --gold: #c6a15b;
+  --muted: #61716a;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ivory); scroll-behavior: smooth; }
+html.dark { background: #082a25; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: Inter, "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+html.dark body { background: #082a25; color: #f5f0e7; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(198, 161, 91, 0.75);
+  outline-offset: 3px;
+}
+::selection { background: rgba(198, 161, 91, 0.35); }
+.serif { font-family: "Cormorant Garamond", "Noto Serif Bengali", "Noto Serif Devanagari", Georgia, serif; }
+.bengali { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.arabic { direction: rtl; unicode-bidi: isolate; font-family: "Amiri", "Noto Naskh Arabic", "Noto Sans Hebrew", serif; }
+.script-latn { font-family: Inter, "Segoe UI", sans-serif; }
+.script-arab, .script-hebr { direction: rtl; unicode-bidi: isolate; font-family: "Amiri", "Noto Naskh Arabic", "Noto Sans Hebrew", serif; }
+.script-beng { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.script-deva { font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", serif; }
+.script-grek { font-family: "Noto Serif", Georgia, serif; }
+.script-cyrl { font-family: "Noto Serif", Georgia, serif; }
+.script-hani, .script-hira, .script-kana, .script-hang { font-family: "Noto Sans CJK", "Yu Gothic", "Malgun Gothic", sans-serif; }
+.script-thai { font-family: "Noto Sans Thai", sans-serif; }
+.script-taml { font-family: "Noto Sans Tamil", sans-serif; }
+.wordmark-name { color: var(--emerald); }
+.wordmark-era { color: var(--gold); font-style: italic; }
+html.dark .wordmark-name { color: #cae5d8; }
+html.dark .wordmark-era { color: #e5c47d; }
+.hero-celestial-background {
+  background-color: var(--ivory);
+  background-image:
+    linear-gradient(90deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 40%, rgba(250, 248, 243, 0.54) 67%, rgba(250, 248, 243, 0.12) 100%),
+    url("/images/backgrounds/name-era-celestial.webp");
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+  pointer-events: none;
+}
+html.dark .hero-celestial-background {
+  background-color: #081c18;
+  background-image:
+    linear-gradient(90deg, rgba(8, 28, 24, 0.95) 0%, rgba(8, 28, 24, 0.86) 42%, rgba(8, 28, 24, 0.58) 72%, rgba(8, 28, 24, 0.68) 100%),
+    url("/images/backgrounds/name-era-celestial.webp");
+}
+@media (max-width: 767px) {
+  .hero-celestial-background {
+    background-image:
+      linear-gradient(180deg, rgba(250, 248, 243, 0.97) 0%, rgba(250, 248, 243, 0.9) 47%, rgba(250, 248, 243, 0.35) 78%, rgba(250, 248, 243, 0.1) 100%),
+      url("/images/backgrounds/name-era-celestial-mobile.webp");
+    background-position: center, 68% center;
+    background-size: cover, cover;
+  }
+  html.dark .hero-celestial-background {
+    background-image:
+      linear-gradient(180deg, rgba(8, 28, 24, 0.96) 0%, rgba(8, 28, 24, 0.89) 47%, rgba(8, 28, 24, 0.62) 78%, rgba(8, 28, 24, 0.72) 100%),
+      url("/images/backgrounds/name-era-celestial-mobile.webp");
+  }
+}
+.jamdani-grid {
+  background-image: linear-gradient(135deg, rgba(11, 61, 53, 0.08) 25%, transparent 25%, transparent 50%, rgba(11, 61, 53, 0.08) 50%, rgba(11, 61, 53, 0.08) 75%, transparent 75%);
+  background-size: 18px 18px;
+}
+.dark .jamdani-grid { background-image: linear-gradient(135deg, rgba(220, 233, 226, 0.08) 25%, transparent 25%, transparent 50%, rgba(220, 233, 226, 0.08) 50%, rgba(220, 233, 226, 0.08) 75%, transparent 75%); }
+.text-balance { text-wrap: balance; }
+.prose h2 { color: var(--emerald); font-family: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif; font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+.prose p, .prose li { color: var(--muted); }
+.prose code { border-radius: 0.35rem; background: rgba(220, 233, 226, 0.75); padding: 0.1rem 0.3rem; color: var(--emerald); }
+.dark .prose h2 { color: #dce9e2; }
+.dark .prose p, .dark .prose li { color: rgba(220, 233, 226, 0.72); }
+.dark .prose code { background: rgba(220, 233, 226, 0.12); color: #dce9e2; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

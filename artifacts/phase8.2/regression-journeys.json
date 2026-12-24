@@ -1,0 +1,47 @@
+[
+  {
+    "name": "homepage",
+    "passed": true,
+    "detail": "http://127.0.0.1:3000/"
+  },
+  {
+    "name": "search result",
+    "passed": true,
+    "detail": "Noor result link visible"
+  },
+  {
+    "name": "unknown-name result",
+    "passed": true,
+    "detail": "reliable-meaning empty state visible"
+  },
+  {
+    "name": "language switch",
+    "passed": true,
+    "detail": "English toggle state visible"
+  },
+  {
+    "name": "dark mode",
+    "passed": true,
+    "detail": "html.dark applied through existing toggle"
+  },
+  {
+    "name": "favorite save",
+    "passed": true,
+    "detail": "favorite button persisted locally"
+  },
+  {
+    "name": "favorites page",
+    "passed": true,
+    "detail": "saved entry shown"
+  },
+  {
+    "name": "full-name analysis",
+    "passed": true,
+    "detail": "compound and unknown part visible"
+  },
+  {
+    "name": "card generator",
+    "passed": true,
+    "detail": "local canvas preview and download control visible"
+  }
+]

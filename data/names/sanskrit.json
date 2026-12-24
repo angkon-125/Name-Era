@@ -1,0 +1,38 @@
+[
+  {
+    "id": "maya-sa-001",
+    "slug": "maya-sanskrit",
+    "forms": { "bn": "মায়া", "en": "Maya", "original": "माया" },
+    "origin": ["Sanskrit"],
+    "meaning": { "bn": ["মায়া", "ভ্রম"], "en": ["illusion", "the power that creates it"] },
+    "aliases": { "bn": ["মায়া"], "en": ["Maya"], "original": ["माया"] },
+    "kind": "single",
+    "tags": ["illusion", "মায়া", "Sanskrit"],
+    "relatedIds": ["maya-bn-001"],
+    "pronunciation": { "ipa": "/mɑː.jɑː/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Sanskrit माया is documented with illusion and creative-power senses and as a given name", "url": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%BE", "locator": "Hindi entry borrowed from Sanskrit and proper noun", "bibliographyId": "wiktionary" },
+      { "claim": "The English name entry identifies Maya as a Sanskrit transliteration", "url": "https://en.wiktionary.org/wiki/Maya", "locator": "English etymology 3", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  },
+  {
+    "id": "priya-sa-001",
+    "slug": "priya",
+    "forms": { "bn": "প্রিয়া", "en": "Priya", "original": "प्रिया" },
+    "origin": ["Sanskrit"],
+    "meaning": { "bn": ["প্রিয়", "ভালোবাসার"], "en": ["dear", "beloved"] },
+    "aliases": { "bn": ["প্রিয়", "প্রিয়া"], "en": ["Priya"], "original": ["प्रिय", "प्रिया"] },
+    "kind": "single",
+    "tags": ["beloved", "প্রিয়"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/pɾi.jaː/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Sanskrit प्रिय is documented as beloved or dear and its feminine form is used as a name", "url": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF", "locator": "Sanskrit adjective प्रिय", "bibliographyId": "wiktionary" },
+      { "claim": "Bengali প্রিয় is a learned borrowing from Sanskrit", "url": "https://en.wiktionary.org/wiki/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC", "locator": "Bengali etymology", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  }
+]

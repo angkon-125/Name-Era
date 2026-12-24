@@ -1,0 +1,20 @@
+[
+  {
+    "id": "arman-fa-001",
+    "slug": "arman",
+    "forms": { "bn": "আরমান", "en": "Arman", "fa": "آرمان" },
+    "origin": ["Persian"],
+    "meaning": { "bn": ["ইচ্ছা", "আকাঙ্ক্ষা", "আশা"], "en": ["wish", "desire", "hope"] },
+    "aliases": { "bn": ["আরমান"], "en": ["Armaan"], "fa": ["ارمان"] },
+    "kind": "single",
+    "tags": ["hope", "আশা", "desire"],
+    "relatedIds": [],
+    "pronunciation": { "ipa": "/ɒːr.mɒːn/" },
+    "usage": ["given-name", "word"],
+    "sources": [
+      { "claim": "Persian آرمان is documented as a wish or desire", "url": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D9%85%D8%A7%D9%86", "locator": "Persian noun and Urdu descendant", "bibliographyId": "wiktionary" },
+      { "claim": "Arman is traced to Persian آرمان in a proper-name entry", "url": "https://en.wiktionary.org/wiki/%D4%B1%D6%80%D5%B4%D5%A1%D5%B6", "locator": "Middle Armenian proper noun etymology", "bibliographyId": "wiktionary" }
+    ],
+    "reviewStatus": "source-checked"
+  }
+]
