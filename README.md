@@ -13,6 +13,8 @@ npm run dev
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The dev script validates data and builds a clearly labelled source-checked preview index. It uses only project-local dependencies and binds to loopback port 3000.
 
+For local-only editorial review, run `npm run editor` and open [http://127.0.0.1:3100](http://127.0.0.1:3100). The dashboard reads the application corpus and, when available, the owner-supplied batch as immutable inputs. Decisions are stored separately under the ignored `tools/dictionary-editor/.local/` directory. It is not part of the public Next.js routes or deployment output.
+
 The production-safe build is:
 
 ```bash
@@ -32,6 +34,9 @@ npm run typecheck
 npm run test
 npm run test:e2e
 npm run dictionary:validate -- --input "<path>"
+npm run editor:typecheck
+npm run test:editor
+npm run editor:release -- --dry-run --input "<approved-batch.json>"
 npm run benchmark
 npm run build
 ```
@@ -62,6 +67,7 @@ Validation is read-only. It reports schema versions, duplicate IDs/slugs, alias 
 - `src/components/` contains search, detail, explore, analyzer, favourites, controls and card UI.
 - `src/lib/search/` contains Unicode normalization, exact/prefix/meaning ranking, lazy Fuse fuzzy suggestions and compound segmentation.
 - `src/lib/data/` contains the versioned Zod record contracts, backward-compatible adapter, read-only batch validator and reviewed/source-checked selection.
+- `tools/dictionary-editor/` contains the loopback-only editorial dashboard, separate decision state and deterministic local release tooling. See `DICTIONARY_RELEASE_GUIDE.md`.
 - `src/lib/storage/` contains guarded opt-in local preferences and favourites.
 - `schemas/dictionary.schema.json` is the machine-readable universal dictionary contract.
 - `DICTIONARY_SCHEMA.md`, `DICTIONARY_IMPORT_GUIDE.md`, `SEARCH_ARCHITECTURE.md`, `BENCHMARK_REPORT.md` and `PHASE7_REPORT.md` document the global architecture.

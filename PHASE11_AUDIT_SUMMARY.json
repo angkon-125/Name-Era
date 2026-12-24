@@ -1,0 +1,71 @@
+{
+  "phase": 11,
+  "updated": "2026-12-24",
+  "branch": "feature/dictionary-management",
+  "repositoryRoot": "E:/hobby project/Name-Era",
+  "externalInput": {
+    "path": "E:/DOWNLOADS/Name-Era-111-drafts.json",
+    "readOnly": true,
+    "sha256": "AACBAF24FEEF2BE1F4665E536C747C66A15A695EC7EA14B5D946B423E20CD3C",
+    "records": 111,
+    "reviewCounts": { "draft": 111, "source-checked": 0, "human-reviewed": 0 }
+  },
+  "applicationCorpus": {
+    "records": 16,
+    "reviewCounts": { "draft": 0, "source-checked": 16, "human-reviewed": 0 },
+    "sha256": {
+      "data/names/arabic.json": "16832FE75CBAC225CF8F82A648971FEC0DA9BFEAFC01EE1B09198F2A6CF85897",
+      "data/names/bengali.json": "DD85A2EFACC9D28EF08E2E99BC1BA8298A4BFC4586C68B455FD9E3DAE97CEFE3",
+      "data/names/persian.json": "2A7445F0B912B84045AE3B23C330CF0740B687854DF2FBBE951CD23AA6819D39",
+      "data/names/sanskrit.json": "1593BE883DDCA12E527E51A8F9686945778601D1E49431DC5268B58733C48F3B"
+    }
+  },
+  "combinedValidation": {
+    "ok": true,
+    "records": 127,
+    "files": 5,
+    "schemaVersions": { "1": 16, "2": 111 },
+    "duplicateIds": 0,
+    "duplicateSlugs": 0,
+    "missingTranslations": 0,
+    "missingSources": 0,
+    "invalidRelationships": 0,
+    "aliasCollisionKeys": 4,
+    "relationshipCycles": 5
+  },
+  "dashboard": {
+    "command": "npm run editor",
+    "url": "http://127.0.0.1:3100",
+    "loopbackOnly": true,
+    "publicRoutes": false,
+    "publicAssets": false,
+    "decisionStateIgnored": true,
+    "decisionStateCreatedDuringRun": false
+  },
+  "productionProtection": {
+    "publicationGuard": "src/lib/data/publication.ts preserved",
+    "productionIndexEntries": 0,
+    "publicationBlocked": true,
+    "privacyMarkersInPublicArtifacts": false,
+    "isolatedProductionStart": { "port": 3002, "home": 200, "index": 200, "previewIndex": "not-found" },
+    "preservedLocalPreview": { "port": 3000, "home": 200, "previewIndex": 200, "previewEntries": 16 }
+  },
+  "checks": {
+    "validateData": "passed",
+    "combinedDictionaryValidation": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "editorTypecheck": "passed",
+    "unitTests": { "status": "passed", "files": 7, "tests": 27 },
+    "applicationE2E": { "status": "passed", "tests": 8, "port": 3001 },
+    "editorE2E": { "status": "passed", "tests": 2, "port": 3101 },
+    "buildIndex": "passed",
+    "productionBuild": "passed",
+    "releaseDryRun": "blocked-as-designed: 127 non-reviewed records"
+  },
+  "screenshots": [
+    "artifacts/phase11/dashboard-light.png",
+    "artifacts/phase11/dashboard-dark.png"
+  ],
+  "externalWrites": { "published": false, "deployed": false, "pushed": false, "ownerBatchModified": false }
+}

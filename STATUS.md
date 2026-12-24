@@ -165,3 +165,55 @@ The four pre-change SHA-256 checksums are recorded in `PHASE7_REPORT.md`. Post-c
 - Review evidence: `artifacts/phase8.2/`
 - Review ZIP: `E:\DOWNLOADS\Name_Era_Celestial_Review.zip` (created after final packaging verification)
 - No external publishing, deployment, commit or push was performed.
+
+## Phase 11 — dictionary integration and local editorial dashboard
+
+- [x] Verified the independent nested Git root and created `feature/dictionary-management`; no parent repository, GitHub push, deployment or production-branch mutation was performed.
+- [x] Read the owner-supplied `E:\DOWNLOADS\Name-Era-111-drafts.json` as a read-only input. Its SHA-256 is `AACBAF24FEEF2BE1F4665E536C747C66A15A695EC7EA14B5D946B423E20CD3C`.
+- [x] Validated the application corpus and external batch together: 127 valid records, schema versions 1/2 = 16/111, no duplicate IDs/slugs, no missing translations/sources and no invalid relationships. Four alias-collision keys and five relationship cycles remain documented warnings.
+- [x] Added the loopback-only dashboard under `tools/dictionary-editor/`, exposed by `npm run editor` at `http://127.0.0.1:3100`; it is outside public routes, assets and deployment output.
+- [x] Added separate local editorial decision state, explicit one-record approval/correction actions, record fingerprints, source/reference inspection, export of only current approved records, and no decision state was created during this run.
+- [x] Added deterministic local release tooling with repeated inputs, dry-run validation, duplicate prevention, versioned local snapshots and rollback pointers. No release snapshot was applied because all 127 records are unapproved.
+- [x] Added light/dark dashboard screenshots under `artifacts/phase11/`, dashboard browser tests, editor data-layer tests, release documentation and `PHASE11_AUDIT_SUMMARY.json`.
+
+## Phase 11 verification
+
+- `npm run validate:data` — passed: 16 source-checked records; 0 human-reviewed; publication blocked as designed.
+- Combined `npm run dictionary:validate -- --input data/names --input E:\DOWNLOADS\Name-Era-111-drafts.json --json` — passed: 127 valid records with no errors.
+- `npm run lint` — passed with zero warnings.
+- `npm run typecheck` and `npm run editor:typecheck` — passed.
+- `npm run test` — passed: 7 files, 27 tests.
+- `npm run test:e2e` — passed: 8 desktop/mobile Chromium tests on isolated port 3001.
+- `npm run test:editor` — passed: 2 Chromium dashboard tests on isolated port 3101.
+- `npm run build:index` — passed: 0 reviewed production records; preview index restored afterward for the preserved local preview.
+- `npm run build` — passed. A second isolated build using `NAME_ERA_DIST_DIR=.next-phase11-build` also passed so the preserved port-3000 process stayed online; its temporary cache was removed.
+- Isolated production start on port 3002 — passed: home 200, production index 200 and preview index not found.
+- Preserved local preview — passed after recovery: `http://127.0.0.1:3000/` 200 and preview index 200 with 16 entries.
+- Production privacy scan — passed: no editor UI, owner-batch path, private-note label or correction-state marker in `.next`/`public` artifacts.
+
+## Phase 11 recovery notes
+
+- The first screenshot CLI invocation used the default browser cache and was unavailable; the same project-local Playwright browser used by passing tests captured both screenshots on retry.
+- Building in the shared `.next` directory made the preserved dev server return 500. The exact Name Era process tree was identified, the local preview was restored, and the final smoke build used the new optional `NAME_ERA_DIST_DIR` setting on an isolated port/build directory. The temporary build cache was removed, and the 3000 preview remains online.
+
+## Phase 11 limitations
+
+- Human review remains pending for all records; no public dictionary records were added.
+- Alias collisions and relationship cycles are existing owner-review warnings and were not automatically merged or rewritten.
+- The dashboard has no authentication layer by design; only the human owner should run it and submit approvals.
+- Exact `npm run start` takeover on port 3000 was intentionally skipped because that port is explicitly preserved. Equivalent built `next start` behavior was verified on isolated port 3002.
+## Phase 12 — production dictionary release pipeline (complete)
+
+- [x] Re-verified the owner-supplied `E:\DOWNLOADS\Name-Era-111-drafts.json` SHA-256 against the requested value: `AACBAF24FEEF2BE1F4665E536C747C66A15A695EC7EA14B5D946B423E20CD3C`.
+- [x] Preserved the 16 source-checked application records and the intentionally empty production state; no real record was approved or published.
+- [x] Added the versioned `data/releases/manifest.json`, empty `data/releases/approved/` directory, release-manifest schema, deterministic public projection and manifest-driven production loader.
+- [x] Added read-only-by-default production release commands for validation, dry run, explicit preparation, verification, history inspection and explicit local rollback.
+- [x] Added the local-only Release Management dashboard section, explicit preparation confirmation and correction overlays that invalidate stale approvals without mutating source JSON.
+- [x] Added isolated synthetic release tests for positive approval, mixed states, invalid metadata, duplicate IDs, invalid sources, missing translations, broken references, reciprocal related links, component cycles, empty output, deterministic hashes, privacy projection and rollback.
+
+- [x] Re-ran the isolated application browser suite: 8 tests passed on port 3001.
+- [x] Re-ran the isolated editor browser suite: 2 tests passed on port 3101.
+- [x] Created and inspected `E:\\DOWNLOADS\\Name_Era_Phase12_Review.zip` from an explicit review-safe allowlist; the exclusion scan found no corpus, owner batch, dependency, build, Git or editor-state entries.
+- [x] Updated `PHASE12_AUDIT_SUMMARY.json` with the completed packaging result.
+
+Phase 12 verification and packaging are complete. The production manifest remains empty and publication-blocked because no record has human editorial approval. No commit, push, merge, deployment or external publication occurred.

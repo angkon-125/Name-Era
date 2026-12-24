@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, extname, join, resolve } from "node:path";
 import { adaptDictionaryRecord } from "./adapter";
@@ -41,9 +42,25 @@ export type DictionaryValidationSummary = {
   invalidRelationships: ValidationIssue[];
   circularRelationships: string[][];
   batchCompatibilityIssues: ValidationIssue[];
+  bibliographyIssues: ValidationIssue[];
+  meaningSourceIssues: ValidationIssue[];
+  approvalFingerprintIssues: ValidationIssue[];
+  unapprovedRecords: string[];
+  relatedCycles: string[][];
+  componentDependencyCycles: string[][];
+  reciprocalRelatedLinks: string[][];
   errors: ValidationIssue[];
   warnings: ValidationIssue[];
   recordsForRuntime: NameRecord[];
+};
+
+export type DictionaryValidationOptions = {
+  bibliographyIds?: ReadonlySet<string>;
+  requireKnownBibliography?: boolean;
+  requireMeaningSourceLinks?: boolean;
+  requirePairedMeanings?: boolean;
+  requireHumanReviewed?: boolean;
+  requireApprovalFingerprints?: boolean;
 };
 
 type BatchPayload = {
@@ -105,7 +122,7 @@ function addMissingFieldIssues(file: string, recordIndex: number, raw: unknown, 
     if (!Array.isArray(meanings) || meanings.length === 0 || meanings.some((sense) => !isObject(sense) || typeof sense.bn !== "string" || typeof sense.en !== "string")) {
       translationIssues.push({ file, recordIndex, code: "missing-translation", message: "Version 2 records need paired Bengali and English meaning senses" });
     }
-  } else if (!isObject(raw.meaning) || !Array.isArray(raw.meaning.bn) || !Array.isArray(raw.meaning.en)) {
+  } else if (!isObject(raw.meaning) || !Array.isArray(raw.meaning.bn) || !Array.isArray(raw.meaning.en) || raw.meaning.bn.length === 0 || raw.meaning.en.length === 0) {
     translationIssues.push({ file, recordIndex, code: "missing-translation", message: "Legacy records need Bengali and English meaning arrays" });
   }
   if (!Array.isArray(raw.sources) || raw.sources.length === 0) {
@@ -124,9 +141,9 @@ function candidateValues(record: NameRecord) {
   ].filter((value): value is string => Boolean(value));
 }
 
-function findCircularRelationships(records: NameRecord[]) {
+function findCycles(records: NameRecord[], relationship: (record: NameRecord) => string[]) {
   const edges = new Map<string, string[]>();
-  for (const record of records) if (!edges.has(record.id)) edges.set(record.id, record.relatedIds);
+  for (const record of records) if (!edges.has(record.id)) edges.set(record.id, relationship(record));
   const cycles = new Map<string, string[]>();
   const visiting = new Set<string>();
   const visited = new Set<string>();
@@ -154,7 +171,47 @@ function findCircularRelationships(records: NameRecord[]) {
   return [...cycles.values()];
 }
 
-export async function validateDictionaryInputs(inputPaths: string[]): Promise<DictionaryValidationSummary> {
+function findCircularRelationships(records: NameRecord[]) {
+  return findCycles(records, (record) => [...record.relatedIds, ...(record.components ?? [])]);
+}
+
+function findReciprocalRelatedLinks(records: NameRecord[]) {
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const links: string[][] = [];
+  for (const record of records) {
+    for (const relatedId of record.relatedIds) {
+      const related = byId.get(relatedId);
+      if (related?.relatedIds.includes(record.id) && record.id.localeCompare(relatedId) < 0) links.push([record.id, relatedId]);
+    }
+  }
+  return links.sort((a, b) => a.join("/").localeCompare(b.join("/")));
+}
+
+function canonicalize(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalize);
+  if (isObject(value)) return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalize(value[key])]));
+  return value;
+}
+
+function fingerprint(value: unknown) {
+  return createHash("sha256").update(JSON.stringify(canonicalize(value))).digest("hex");
+}
+
+function declaredApprovalFingerprint(raw: unknown) {
+  if (!isObject(raw)) return undefined;
+  const value = raw.editorialApprovalFingerprint ?? raw.approvalFingerprint;
+  return typeof value === "string" ? value : undefined;
+}
+
+function actualApprovalFingerprint(raw: unknown) {
+  if (!isObject(raw)) return fingerprint(raw);
+  const copy = { ...raw };
+  delete copy.editorialApprovalFingerprint;
+  delete copy.approvalFingerprint;
+  return fingerprint(copy);
+}
+
+export async function validateDictionaryInputs(inputPaths: string[], options: DictionaryValidationOptions = {}): Promise<DictionaryValidationSummary> {
   const files = (await Promise.all(inputPaths.map(collectJsonFiles))).flat().sort();
   const errors: ValidationIssue[] = [];
   const warnings: ValidationIssue[] = [];
@@ -162,6 +219,9 @@ export async function validateDictionaryInputs(inputPaths: string[]): Promise<Di
   const missingSources: ValidationIssue[] = [];
   const invalidRelationships: ValidationIssue[] = [];
   const batchCompatibilityIssues: ValidationIssue[] = [];
+  const bibliographyIssues: ValidationIssue[] = [];
+  const meaningSourceIssues: ValidationIssue[] = [];
+  const approvalFingerprintIssues: ValidationIssue[] = [];
   const parsedRecords: Array<{ file: string; index: number; parsed: ParsedDictionaryRecord; runtime: NameRecord; batchId: string }> = [];
   const schemaVersions: Record<string, number> = {};
 
@@ -196,6 +256,34 @@ export async function validateDictionaryInputs(inputPaths: string[]): Promise<Di
       schemaVersions[String(version)] = (schemaVersions[String(version)] ?? 0) + 1;
       parsedRecords.push({ file, index: recordIndex, parsed: parsedRecord, runtime, batchId: payload.batchId });
       if (runtime.sources.length === 0) missingSources.push({ file, recordIndex, code: "missing-source", message: "Every record needs at least one source reference" });
+      if (options.requirePairedMeanings && runtime.schemaVersion === LEGACY_DICTIONARY_SCHEMA_VERSION && runtime.meaning.bn.length !== runtime.meaning.en.length) {
+        missingTranslations.push({ file, recordIndex, code: "unpaired-meaning", message: `${runtime.id} needs paired Bengali and English meaning arrays` });
+      }
+
+      if (options.requireKnownBibliography) {
+        for (const source of runtime.sources) {
+          if (!options.bibliographyIds?.has(source.bibliographyId)) {
+            bibliographyIssues.push({ file, recordIndex, code: "invalid-bibliography-reference", message: `${runtime.id} references unknown bibliography ID ${source.bibliographyId}` });
+          }
+        }
+      }
+
+      if (runtime.schemaVersion === CURRENT_DICTIONARY_SCHEMA_VERSION && runtime.meanings) {
+        const sourceIds = new Set(runtime.sources.map((source) => source.sourceId).filter((sourceId): sourceId is string => Boolean(sourceId)));
+        for (const [senseIndex, sense] of runtime.meanings.entries()) {
+          if (options.requireMeaningSourceLinks && sense.sourceIds.length === 0) {
+            meaningSourceIssues.push({ file, recordIndex, code: "missing-meaning-source-link", message: `${runtime.id} meaning ${senseIndex} has no source ID` });
+          }
+          for (const sourceId of sense.sourceIds) {
+            if (!sourceIds.has(sourceId)) meaningSourceIssues.push({ file, recordIndex, code: "invalid-meaning-source-link", message: `${runtime.id} meaning ${senseIndex} references missing source ID ${sourceId}` });
+          }
+        }
+      }
+
+      const declaredFingerprint = declaredApprovalFingerprint(raw);
+      if (declaredFingerprint && declaredFingerprint !== actualApprovalFingerprint(raw)) {
+        approvalFingerprintIssues.push({ file, recordIndex, code: "approval-fingerprint-mismatch", message: `${runtime.id} has an approval fingerprint that does not match its content` });
+      }
     }
     if (batchVersions.size > 1) batchCompatibilityIssues.push({ file, code: "mixed-schema-batch", message: "A single JSON batch contains more than one schema version" });
   }
@@ -259,8 +347,18 @@ export async function validateDictionaryInputs(inputPaths: string[]): Promise<Di
 
   const reviewCounts = { draft: 0, "source-checked": 0, "human-reviewed": 0 } as Record<"draft" | "source-checked" | "human-reviewed", number>;
   for (const record of records) reviewCounts[record.reviewStatus] += 1;
+  const relatedCycles = findCycles(records, (record) => record.relatedIds);
+  const componentDependencyCycles = findCycles(records, (record) => record.components ?? []);
+  const reciprocalRelatedLinks = findReciprocalRelatedLinks(records);
   const circularRelationships = findCircularRelationships(records);
   for (const cycle of circularRelationships) warnings.push({ file: inputPaths.join(", "), code: "circular-relationship", message: cycle.join(" -> ") });
+  for (const cycle of componentDependencyCycles) errors.push({ file: inputPaths.join(", "), code: "component-dependency-cycle", message: cycle.join(" -> ") });
+  for (const issue of bibliographyIssues) errors.push(issue);
+  for (const issue of meaningSourceIssues) if (options.requireMeaningSourceLinks) errors.push(issue);
+  for (const issue of approvalFingerprintIssues) errors.push(issue);
+
+  const unapprovedRecords = records.filter((record) => record.reviewStatus !== "human-reviewed" || !record.review).map((record) => record.id).sort();
+  if (options.requireHumanReviewed) for (const id of unapprovedRecords) errors.push({ file: inputPaths.join(", "), code: "unapproved-record", message: `${id} is not human-reviewed with complete review metadata` });
 
   return {
     readOnly: true,
@@ -279,6 +377,13 @@ export async function validateDictionaryInputs(inputPaths: string[]): Promise<Di
     invalidRelationships,
     circularRelationships,
     batchCompatibilityIssues,
+    bibliographyIssues,
+    meaningSourceIssues,
+    approvalFingerprintIssues,
+    unapprovedRecords,
+    relatedCycles,
+    componentDependencyCycles,
+    reciprocalRelatedLinks,
     errors,
     warnings,
     recordsForRuntime: records,
