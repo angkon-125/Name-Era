@@ -10,3 +10,4 @@ test-results/
 *.tsbuildinfo
 public/search-index.json
 public/search-index.preview.json
+tools/dictionary-editor/.local/

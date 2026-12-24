@@ -1,15 +1,14 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ALL_RECORDS } from "../src/lib/data/records";
-import { getPublishedRecords } from "../src/lib/data/publication";
+import { ALL_RECORDS, getPublicRecords } from "../src/lib/data/records";
 import { recordToIndexEntry } from "../src/lib/search/index";
 
 async function main() {
   const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
   const publicDir = join(root, "public");
   const preview = process.env.NAME_ERA_PREVIEW === "1";
-  const records = preview ? ALL_RECORDS.filter((record) => record.reviewStatus === "source-checked") : getPublishedRecords(ALL_RECORDS);
+  const records = preview ? ALL_RECORDS.filter((record) => record.reviewStatus === "source-checked") : getPublicRecords();
   const entries = records.map(recordToIndexEntry);
 
   await mkdir(publicDir, { recursive: true });

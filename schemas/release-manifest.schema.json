@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://name-era.local/schema/release-manifest.json",
+  "title": "Name Era production dictionary release manifest",
+  "description": "Deterministic, versioned references to public approved dictionary batches. It contains no private editorial state.",
+  "type": "object",
+  "required": ["schemaVersion", "activeVersion", "releases"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "activeVersion": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+    "releases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/release" }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "release": {
+      "type": "object",
+      "required": ["version", "path", "recordCount", "contentSha256", "fileSha256", "batchIds", "recordIds", "approvalFingerprints", "diff"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+        "path": { "type": "string", "pattern": "^data/releases/approved/[A-Za-z0-9][A-Za-z0-9._-]{0,63}\\.json$" },
+        "recordCount": { "type": "integer", "minimum": 0 },
+        "contentSha256": { "$ref": "#/$defs/hash" },
+        "fileSha256": { "$ref": "#/$defs/hash" },
+        "batchIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "recordIds": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" } },
+        "approvalFingerprints": { "type": "object", "additionalProperties": { "$ref": "#/$defs/hash" } },
+        "diff": {
+          "type": "object",
+          "required": ["added", "updated", "removed"],
+          "properties": {
+            "added": { "type": "array", "items": { "type": "string" } },
+            "updated": { "type": "array", "items": { "type": "string" } },
+            "removed": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
